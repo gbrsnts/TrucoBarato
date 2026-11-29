@@ -18,9 +18,7 @@ import java.util.Optional;
  * @author gbrsnts
  */
 
-public class JogadorDAO extends RepositorioArquivo<RegistroJogador> {
-    private Integer perfilSelecionadoId;
-    
+public class JogadorDAO extends RepositorioArquivo<RegistroJogador> {    
     // Cria uma instância de jogador e carrega os dados do arquivo.
     public JogadorDAO(){
         super("registros/jogador.dat");
@@ -62,34 +60,6 @@ public class JogadorDAO extends RepositorioArquivo<RegistroJogador> {
 
     // DELETE - Remove um perfil do sistema.
     public boolean deletarPerfil(Integer id) {
-        
-        // Remove o jogador.
-        boolean removido = removerPorId(id);
-        
-        // Se o perfil removido era o selecionado
-        // Também limpa a seleção atual
-        if(Objects.equals(id, perfilSelecionadoId)){
-            perfilSelecionadoId = null;
-        }
-        
-        return removido;
-    }
-
-    // SELECT - Define qual perfil será utilizado.
-    public boolean selecionarPerfil(Integer id){
-        // Verifica se o jogador existe
-        if (buscarPorId(id).isEmpty()) {
-            return false;
-        }
-        
-        // Define o perfil ativo.
-        perfilSelecionadoId = id;
-        return true;
-    }
-    
-    // Informa o perfil atual selecionado.
-    // buscarPorId já devolve Optional
-    public Optional<RegistroJogador> getPerfilSelecionado(){
-        return Optional.ofNullable(perfilSelecionadoId).flatMap(this::buscarPorId);
+        return removerPorId(id);
     }
 }

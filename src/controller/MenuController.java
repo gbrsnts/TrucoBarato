@@ -20,17 +20,25 @@ public class MenuController {
     private HistoricoDAO historicoDAO;
     private JogadorDAO jogadorDAO;
     private JogoController jogoController;
+    private Sessao sessao;
     
    public MenuController() {
        historicoDAO = new HistoricoDAO();
        jogadorDAO = new JogadorDAO();
        jogoController = new JogoController(historicoDAO);
+       sessao = new Sessao();
    }
    
    // Inicia uma nova partida utilizando o perfil selecionado. 
    // ifPresent só executa se houver perfil; jogoController::iniciarPartida é referência de método.
     public void iniciarPartida() {
-        jogadorDAO.getPerfilSelecionado().ifPresent(jogoController::iniciarPartida);
+        getPerfilSelecionado().ifPresent(jogoController::iniciarPartida);
+    }
+    
+    // Busca o perfil que está com o ID na sessão.
+    
+    private Optional<RegistroJogador> getPerfilSelecionado(){
+        return sessao.getPerfilSelecionadoId().flatMap(jogadorDAO::buscarPerfil);
     }
     
     // ===================================================
@@ -49,7 +57,7 @@ public class MenuController {
     // Cria um novo perfil e seleciona.
     public void criarPerfil(String nome) {
         RegistroJogador registro = jogadorDAO.criarRegistro(nome);
-        jogadorDAO.selecionarPerfil(registro.getId());
+        sessao.selecionar(registro.getId());
     }
     
     // Retorna todos perfis de jogadores cadastrados.
@@ -60,18 +68,29 @@ public class MenuController {
     
     // Define o perfil que será utilizado nas próximas operações.
     public boolean selecionarPerfil(Integer id){
-        return jogadorDAO.selecionarPerfil(id);
+        // Só seleciona o perfil se ele existir.
+        if (jogadorDAO.buscarPerfil(id).isEmpty()){
+            return false;
+        }
+        sessao.selecionar(id);
+        return true;
     }
     
     // Remove o perfil de jogador e as partidas associadas a ele.
     public boolean deletarPerfil(Integer id){
         historicoDAO.deletarById(id);
+        
+        // Se o perfil deletado era o selecionado, limpa seleção.
+        if (sessao.isSelecionado(id)){
+            sessao.limpar();
+        }
+        
         return jogadorDAO.deletarPerfil(id);
     }
     
     // Retorna o nome do perfil selecionado ou vazio se nenhum estiver selecionado.
     public Optional<String> buscarNome() {
-       return jogadorDAO.getPerfilSelecionado().map(RegistroJogador::getName);
+       return getPerfilSelecionado().map(RegistroJogador::getName);
     }
     
     // Altera o nome de um jogador
