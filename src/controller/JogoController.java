@@ -1,6 +1,6 @@
 package controller;
 
-import model.DAO.PartidaRepositorioArquivo;
+import model.DAO.PartidaRepositorio;
 import model.entity.RegistroJogador;
 import model.jogador.JogadorHumano;
 import model.jogador.JogadorMaquina;
@@ -18,11 +18,11 @@ public class JogoController {
     // RELACIONAMENTO: AGREGAÇÃO
     // O controller apenas utiliza o DAO, sem controler seu ciclo de vida.
     // Declara objeto responsável pela persistência do histórico.
-    private PartidaRepositorioArquivo historicoDAO;
+   private PartidaRepositorio partidaRepositorio;
     
     // Recebe uma instância do DAO de histórico, permitindo registrar o resultado.
-    public JogoController(PartidaRepositorioArquivo historicoDAO){
-        this.historicoDAO = historicoDAO;
+    public JogoController(PartidaRepositorio partidaRepositorio){
+        this.partidaRepositorio = partidaRepositorio;
     }
 
     // Inicia uma nova partida.
@@ -45,7 +45,7 @@ public class JogoController {
             return;
         }
         
-        historicoDAO.adicionar(perfil, resultado.getPontosHumano(), resultado.getPontosMaquina(), resultado.getHumanoVenceu());
+        partidaRepositorio.adicionar(perfil, resultado.getPontosHumano(), resultado.getPontosMaquina(), resultado.getHumanoVenceu());
     }
     
 }

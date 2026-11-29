@@ -14,7 +14,7 @@ public interface PartidaRepositorio extends Repositorio<RegistroPartida,
     
     // CREATE - Registra o resultado de uma partida.
     void adicionar(RegistroJogador perfil, Integer pontosJogador,
-            Integer pontosMaquinas, Boolean venceu);
+            Integer pontosMaquina, Boolean venceu);
     
     // READ - Retornar todas a s partidas registradas.
     Collection<RegistroPartida> listarHistorico();

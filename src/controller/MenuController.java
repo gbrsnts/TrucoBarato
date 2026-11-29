@@ -1,7 +1,9 @@
 package controller;
 
-import model.DAO.PartidaRepositorioArquivo;
+import model.DAO.JogadorRepositorio;
 import model.DAO.JogadorRepositorioArquivo;
+import model.DAO.PartidaRepositorio;
+import model.DAO.PartidaRepositorioArquivo;
 import model.entity.RegistroJogador;
 import model.entity.RegistroPartida;
 import java.util.Collection;
@@ -17,15 +19,15 @@ import java.util.Optional;
 public class MenuController {
     // RELACIONAMENTO: AGREGAÇÃO
     // O controller apenas utiliza os DAOs, sem controler seu ciclo de vida.
-    private PartidaRepositorioArquivo historicoDAO;
-    private JogadorRepositorioArquivo jogadorDAO;
+    private PartidaRepositorio partidaRepositorio;
+    private JogadorRepositorio jogadorRepositorio;
     private JogoController jogoController;
     private Sessao sessao;
     
    public MenuController() {
-       historicoDAO = new PartidaRepositorioArquivo();
-       jogadorDAO = new JogadorRepositorioArquivo();
-       jogoController = new JogoController(historicoDAO);
+       partidaRepositorio = new PartidaRepositorioArquivo();
+       jogadorRepositorio = new JogadorRepositorioArquivo();
+       jogoController = new JogoController(partidaRepositorio);
        sessao = new Sessao();
    }
    
@@ -38,7 +40,7 @@ public class MenuController {
     // Busca o perfil que está com o ID na sessão.
     
     private Optional<RegistroJogador> getPerfilSelecionado(){
-        return sessao.getPerfilSelecionadoId().flatMap(jogadorDAO::buscarPerfil);
+        return sessao.getPerfilSelecionadoId().flatMap(jogadorRepositorio::buscarPerfil);
     }
     
     // ===================================================
@@ -47,7 +49,7 @@ public class MenuController {
     
     // Retorna todo o histórica das partidas armazendas.
     public Collection<RegistroPartida> listarHistorico(){
-        return historicoDAO.listarHistorico();
+        return partidaRepositorio.listarHistorico();
     }
     
     // ===================================================
@@ -56,20 +58,20 @@ public class MenuController {
     
     // Cria um novo perfil e seleciona.
     public void criarPerfil(String nome) {
-        RegistroJogador registro = jogadorDAO.criarRegistro(nome);
+        RegistroJogador registro = jogadorRepositorio.criarRegistro(nome);
         sessao.selecionar(registro.getId());
     }
     
     // Retorna todos perfis de jogadores cadastrados.
     public Collection<RegistroJogador> listarPerfis(){
-        return jogadorDAO.listarPerfis();
+        return jogadorRepositorio.listarPerfis();
     }
     
     
     // Define o perfil que será utilizado nas próximas operações.
     public boolean selecionarPerfil(Integer id){
         // Só seleciona o perfil se ele existir.
-        if (jogadorDAO.buscarPerfil(id).isEmpty()){
+        if (jogadorRepositorio.buscarPerfil(id).isEmpty()){
             return false;
         }
         sessao.selecionar(id);
@@ -78,14 +80,14 @@ public class MenuController {
     
     // Remove o perfil de jogador e as partidas associadas a ele.
     public boolean deletarPerfil(Integer id){
-        historicoDAO.deletarById(id);
+        partidaRepositorio.deletarById(id);
         
         // Se o perfil deletado era o selecionado, limpa seleção.
         if (sessao.isSelecionado(id)){
             sessao.limpar();
         }
         
-        return jogadorDAO.deletarPerfil(id);
+        return jogadorRepositorio.deletarPerfil(id);
     }
     
     // Retorna o nome do perfil selecionado ou vazio se nenhum estiver selecionado.
@@ -95,11 +97,11 @@ public class MenuController {
     
     // Altera o nome de um jogador
     public boolean alterarNomePerfil(Integer id, String novoNome){
-        return jogadorDAO.atualizarNome(id, novoNome);
+        return jogadorRepositorio.atualizarNome(id, novoNome);
     }
     
     // Busca um jogador pelo seu ID.
     public Optional<RegistroJogador> buscarJogadorId(Integer id){
-        return jogadorDAO.buscarPerfil(id);
+        return jogadorRepositorio.buscarPerfil(id);
     }
 }
