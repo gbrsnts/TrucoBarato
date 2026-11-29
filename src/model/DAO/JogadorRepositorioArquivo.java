@@ -1,49 +1,50 @@
 package model.DAO;
 
 import model.entity.RegistroJogador;
-import java.io.*;
 import java.util.Collection;
-import java.util.HashMap;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
- *  Classe responsável pelo gerencimento dos perfis de jogadores.
+ *  Implementação do JogadorRepositorio que salva os perfis em arquivo.
  * 
- * A classse implementa persistência de dados utilizando serialization em arquivo.
- * Permitindo criar, consultar, selecionar e remover perfis de jogadores.
- * 
- * Além de gerenciar registro, a classe faz controle do perfil selecionado.
+ * O CRUD genérico (salvar, buscarPorId, listarTodos, removerPorId)
+ * Implementa as operações específicas de perfil declaradas em 
+ * JogadorRepositorio.
  * 
  * @author gbrsnts
  */
 
-public class JogadorDAO extends RepositorioArquivo<RegistroJogador> {    
-    // Cria uma instância de jogador e carrega os dados do arquivo.
-    public JogadorDAO(){
+public class JogadorRepositorioArquivo extends RepositorioArquivo<RegistroJogador>
+        implements JogadorRepositorio {
+    
+    public JogadorRepositorioArquivo(){
         super("registros/jogador.dat");
     }
     
-    // CREATE - Cria um perfil de jogador.
+    // CREATE - Cria e salva um perfil de jogador.
+    @Override
     public RegistroJogador criarRegistro(String nome){
         return salvar(new RegistroJogador(nome));
     }
     
     // READ - Retorna todos os perfis de jogadores já cadastrados.
+    @Override
     public Collection<RegistroJogador> listarPerfis(){
         return listarTodos();
     }
 
     // READ - Busca um perfil pelo ID.
+    @Override
     public Optional<RegistroJogador> buscarPerfil(Integer id){
         return buscarPorId(id);
     }
     
     // UPDATE - Atualiza o nome do jogador
+    @Override
     public boolean atualizarNome(Integer id, String novoNome){
         
         // Busca o jogador no HashMap pelo ID
-        Optional<RegistroJogador> jogador = buscarPerfil(id);
+        Optional<RegistroJogador> jogador = buscarPorId(id);
         
         // Verifica se o jogador existe antes de atualizar
         if (jogador.isEmpty()){
@@ -59,6 +60,7 @@ public class JogadorDAO extends RepositorioArquivo<RegistroJogador> {
     }
 
     // DELETE - Remove um perfil do sistema.
+    @Override
     public boolean deletarPerfil(Integer id) {
         return removerPorId(id);
     }

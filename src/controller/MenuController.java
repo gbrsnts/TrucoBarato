@@ -1,7 +1,7 @@
 package controller;
 
-import model.DAO.HistoricoDAO;
-import model.DAO.JogadorDAO;
+import model.DAO.PartidaRepositorioArquivo;
+import model.DAO.JogadorRepositorioArquivo;
 import model.entity.RegistroJogador;
 import model.entity.RegistroPartida;
 import java.util.Collection;
@@ -17,14 +17,14 @@ import java.util.Optional;
 public class MenuController {
     // RELACIONAMENTO: AGREGAÇÃO
     // O controller apenas utiliza os DAOs, sem controler seu ciclo de vida.
-    private HistoricoDAO historicoDAO;
-    private JogadorDAO jogadorDAO;
+    private PartidaRepositorioArquivo historicoDAO;
+    private JogadorRepositorioArquivo jogadorDAO;
     private JogoController jogoController;
     private Sessao sessao;
     
    public MenuController() {
-       historicoDAO = new HistoricoDAO();
-       jogadorDAO = new JogadorDAO();
+       historicoDAO = new PartidaRepositorioArquivo();
+       jogadorDAO = new JogadorRepositorioArquivo();
        jogoController = new JogoController(historicoDAO);
        sessao = new Sessao();
    }

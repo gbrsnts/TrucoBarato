@@ -1,6 +1,6 @@
 package controller;
 
-import model.DAO.HistoricoDAO;
+import model.DAO.PartidaRepositorioArquivo;
 import model.entity.RegistroJogador;
 import model.jogador.JogadorHumano;
 import model.jogador.JogadorMaquina;
@@ -18,10 +18,10 @@ public class JogoController {
     // RELACIONAMENTO: AGREGAÇÃO
     // O controller apenas utiliza o DAO, sem controler seu ciclo de vida.
     // Declara objeto responsável pela persistência do histórico.
-    private HistoricoDAO historicoDAO;
+    private PartidaRepositorioArquivo historicoDAO;
     
     // Recebe uma instância do DAO de histórico, permitindo registrar o resultado.
-    public JogoController(HistoricoDAO historicoDAO){
+    public JogoController(PartidaRepositorioArquivo historicoDAO){
         this.historicoDAO = historicoDAO;
     }
 
