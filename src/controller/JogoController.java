@@ -6,6 +6,9 @@ import model.jogador.JogadorHumano;
 import model.jogador.JogadorMaquina;
 import model.game.Partida;
 import view.game.ViewPartida;
+import model.jogador.HumanoFactory;
+import model.jogador.JogadorFactory;
+import model.jogador.MaquinaFactory;
 
 /**
  * Classe responsável pelo controle e gerenciamento das partidas.
@@ -27,11 +30,15 @@ public class JogoController {
 
     // Inicia uma nova partida.
     public void iniciarPartida(RegistroJogador perfil){
-        // Cria o jogador humano da partida.
-        JogadorHumano humano = new JogadorHumano(perfil);
+        // Cria a fábrica responsável por cada tipo de jogador.
+        // A fábrica do jogador recebe o perfil para associar a partida.
+        JogadorFactory<JogadorHumano> fabricaHumano = new HumanoFactory(perfil);
+        JogadorFactory<JogadorMaquina> fabricaMaquina = new MaquinaFactory();
         
-        // Cria o oponente do jogador humano.
-        JogadorMaquina maquina = new JogadorMaquina("Stuart");
+        
+        // Utiliza as fábriacas para criar os jogadores.
+        JogadorHumano humano = fabricaHumano.criarJogador();
+        JogadorMaquina maquina = fabricaMaquina.criarJogador();
         
         // Cria uma nova partida contendo os dois jogadores.
         Partida partida = new Partida(humano, maquina);
@@ -45,7 +52,10 @@ public class JogoController {
             return;
         }
         
-        partidaRepositorio.adicionar(perfil, resultado.getPontosHumano(), resultado.getPontosMaquina(), resultado.getHumanoVenceu());
+        partidaRepositorio.adicionar(perfil,
+                resultado.getPontosHumano(),
+                resultado.getPontosMaquina(),
+                resultado.getHumanoVenceu());
     }
     
 }
