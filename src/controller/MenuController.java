@@ -31,7 +31,7 @@ public class MenuController {
        partidaRepositorio = new PartidaRepositorioArquivo();
        jogadorRepositorio = new JogadorRepositorioArquivo();
        jogoController = new JogoController(partidaRepositorio);
-       sessao = new Sessao();
+       sessao = Sessao.getInstancia();
    }
    
    // Inicia uma nova partida utilizando o perfil selecionado. 

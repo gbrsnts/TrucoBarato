@@ -9,7 +9,22 @@ import java.util.Optional;
  * @author gbrsnts
  */
 public class Sessao {
+    
+    // Padrão Singleton (Criacional)
+    // A instância da classe sessão é única.
+    private static Sessao instancia;
     private Integer perfilSelecionadoId;
+    
+    // Construtor privado para que somente a classe possa instanciar uma sessão.
+    private Sessao(){   
+    }
+    
+    public static Sessao getInstancia(){
+        if (instancia == null) {
+            instancia = new Sessao();
+        }
+        return instancia;
+    }
     
     // Seleciona um perfil.
     public void selecionar(Integer id){
