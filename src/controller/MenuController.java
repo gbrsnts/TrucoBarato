@@ -6,8 +6,11 @@ import model.DAO.PartidaRepositorio;
 import model.DAO.PartidaRepositorioArquivo;
 import model.entity.RegistroJogador;
 import model.entity.RegistroPartida;
-import java.util.Collection;
 import java.util.Optional;
+import dto.HistoricoDTO;
+import dto.PerfilDTO;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Classe responsável pelo controle do menu do jogo.
@@ -47,9 +50,11 @@ public class MenuController {
     // Operações relacionados ao histórico.
     // ===================================================
     
-    // Retorna todo o histórica das partidas armazendas.
-    public Collection<RegistroPartida> listarHistorico(){
-        return partidaRepositorio.listarHistorico();
+    // Retorna todo o histórica das partidas armazendas, convertido em DTO.
+    public List<HistoricoDTO> listarHistorico(){
+        return partidaRepositorio.listarHistorico().stream()
+                .map(this::paraHistoricoDTO)
+                .collect(Collectors.toList());
     }
     
     // ===================================================
@@ -62,9 +67,11 @@ public class MenuController {
         sessao.selecionar(registro.getId());
     }
     
-    // Retorna todos perfis de jogadores cadastrados.
-    public Collection<RegistroJogador> listarPerfis(){
-        return jogadorRepositorio.listarPerfis();
+    // Retorna todos perfis de jogadores cadastrados, convertido em DTO.
+    public List<PerfilDTO> listarPerfis(){
+        return jogadorRepositorio.listarPerfis().stream()
+                .map(this::paraPerfilDTO)
+                .collect(Collectors.toList());
     }
     
     
@@ -100,8 +107,27 @@ public class MenuController {
         return jogadorRepositorio.atualizarNome(id, novoNome);
     }
     
-    // Busca um jogador pelo seu ID.
-    public Optional<RegistroJogador> buscarJogadorId(Integer id){
-        return jogadorRepositorio.buscarPerfil(id);
+    // Busca um jogador pelo seu ID como DTO.
+    public Optional<PerfilDTO> buscarJogadorId(Integer id){
+        return jogadorRepositorio.buscarPerfil(id).map(this::paraPerfilDTO);
+    }
+    
+    // Conversão de entidade RegistroJogador para PerfilDTO.
+    private PerfilDTO paraPerfilDTO(RegistroJogador jogador){
+        return new PerfilDTO(jogador.getId(), jogador.getName());
+    }
+    
+    
+    // Conversão de RegistroPartida para HistoricoDTO.
+    private HistoricoDTO paraHistoricoDTO(RegistroPartida partida){
+        String nome = jogadorRepositorio.buscarPerfil(partida.getJogadorId())
+                .map(RegistroJogador::getName)
+                .orElse("(perfil removido)");
+        
+        return new HistoricoDTO(nome,
+                partida.getPontosJogador(),
+                partida.getPontosMaquina(),
+                partida.getVenceu(),
+                partida.getPlayedAt());
     }
 }

@@ -1,9 +1,8 @@
 package view.game;
 
+import dto.HistoricoDTO;
+import dto.PerfilDTO;
 import controller.MenuController;
-import java.util.Collection;
-import model.entity.RegistroJogador;
-import model.entity.RegistroPartida;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.ArrayList;
@@ -88,7 +87,7 @@ public class ViewMenu {
     
     // Exibe o histórico de partidas anteriormente registradas.
     private void exibirHistorico(){
-        Collection<RegistroPartida> historico = controller.listarHistorico();
+        List<HistoricoDTO> historico = controller.listarHistorico();
         
         if (historico.isEmpty()) {
             System.out.println("Nenhuma partida registrada.");
@@ -101,30 +100,26 @@ public class ViewMenu {
         System.out.println("\n=== Historico TrucoBarato! ===");
         
         // Copia para uma lista, que pode ser ordenada.
-        List<RegistroPartida> ordenado = new ArrayList<>(historico);
+        List<HistoricoDTO> ordenado = new ArrayList<>(historico);
         
         /* Classe anônima
         * Implementa Comparator
         * Ordena da partida mais recente para a mais antiga.
         */
         
-        ordenado.sort(new Comparator<RegistroPartida>() {
+        ordenado.sort(new Comparator<HistoricoDTO>() {
             @Override
-            public int compare(RegistroPartida a, RegistroPartida b) {
-                return b.getPlayedAt().compareTo(a.getPlayedAt());
+            public int compare(HistoricoDTO a, HistoricoDTO b) {
+                return b.getJogadaEm().compareTo(a.getJogadaEm());
             }
         });
         
-        // Function: recebe um RegistroPartida e devolve a linha formatada.
-        Function<RegistroPartida, String> formatar = h -> {
-            String nome = controller.buscarJogadorId(h.getJogadorId())
-                    .map(RegistroJogador::getName)
-                    .orElse("(perfil removido)");
-            
+        // Function: recebe um HistoricoDTO e devolve a linha formatada.
+        Function<HistoricoDTO, String> formatar = h -> {
             String resultado = Boolean.TRUE.equals(h.getVenceu()) ? "VITORIA" : "DERROTA";
             
-            return "[" + h.getPlayedAt().format(formatter) + "] "
-                    + nome + " "
+            return "[" + h.getJogadaEm().format(formatter) + "] "
+                    + h.getNomeJogador() + " "
                     + h.getPontosJogador() + " x " + h.getPontosMaquina()
                     + " Stuart - " + resultado;
         };
@@ -135,14 +130,14 @@ public class ViewMenu {
     
     // Exibe todos os perfis cadastrados no sistema.
     private boolean listarPerfis(){
-        Collection<RegistroJogador> perfis = controller.listarPerfis();
+        List<PerfilDTO> perfis = controller.listarPerfis();
          if (perfis == null || perfis.isEmpty()) {
             System.out.println("Nenhum perfil cadastrado.");
             return false;
         }
         
         System.out.println("\n=== PERFIS ===");
-        for (RegistroJogador p : perfis) {
+        for (PerfilDTO p : perfis) {
             System.out.println(p);
         }
         return true;
@@ -154,7 +149,7 @@ public class ViewMenu {
         
         int id = Input.lerInt("Digite o ID para deletar: ");
         
-        Optional<RegistroJogador> perfil = controller.buscarJogadorId(id);
+        Optional<PerfilDTO> perfil = controller.buscarJogadorId(id);
         
         if(perfil.isEmpty()){
             System.out.println("ID invalido!");
@@ -164,7 +159,7 @@ public class ViewMenu {
         
         char confirma = Input.lerChar(
                 "Deseja realmente deletar o perfil "
-                + perfil.get().getName() 
+                + perfil.get().getNome()
                 + " e seu historico? [S/N] ");
         
         if (confirma != 's') {
