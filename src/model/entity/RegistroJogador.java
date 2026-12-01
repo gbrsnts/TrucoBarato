@@ -30,7 +30,8 @@ public class RegistroJogador implements Identificavel<Integer>, Serializable {
     @Column(name = "criado_em", nullable = false)
     private LocalDateTime createdAt;
     
-    @Column(name = "criado_em", nullable = false)
+    @Column(name = "nome", nullable = false, length = 50)
+
     private String name;
     
     protected RegistroJogador(){
