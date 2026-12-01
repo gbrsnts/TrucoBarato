@@ -1,4 +1,4 @@
-import controller.MenuController;
+import controller.TrucoFacade;
 import view.game.ViewMenu;
 
 /**
@@ -8,11 +8,11 @@ import view.game.ViewMenu;
  */
 public class Main {
     public static void main(String[] args) {
-        // Instancia o controlador principal do sistema
-        MenuController controller = new MenuController();
+        // Instancia o Facade principal do sistema
+        TrucoFacade facade = new TrucoFacade();
         
         // Instancia a View de Menu
-        ViewMenu menu = new ViewMenu(controller);
+        ViewMenu menu = new ViewMenu(facade);
         
         // Inicia a execução da aplicação
         menu.iniciar();

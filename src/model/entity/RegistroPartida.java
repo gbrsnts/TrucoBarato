@@ -23,13 +23,53 @@ public class RegistroPartida implements Identificavel<Integer>, Serializable {
     protected RegistroPartida(){
     }    
     
-    public RegistroPartida(RegistroJogador perfil, Integer pontosJogador,
-                           Integer pontosMaquina, Boolean venceu){
-        this.jogador = perfil;
-        this.pontosJogador = pontosJogador;
-        this.pontosMaquina = pontosMaquina;
-        this.venceu = venceu;
+    private RegistroPartida(Builder builder){
+        this.jogador = builder.jogador;
+        this.pontosJogador = builder.pontosJogador;
+        this.pontosMaquina = builder.pontosMaquina;
+        this.venceu = builder.venceu;
         this.playedAt = LocalDateTime.now();
+    }
+    
+    // PADRÃO BUILDER
+    // É uma classe aninhada estática
+    
+    public static class Builder{
+        private RegistroJogador jogador;
+        private Integer pontosJogador;
+        private Integer pontosMaquina;
+        private Boolean venceu;
+    
+        public Builder jogador(RegistroJogador jogador){
+            this.jogador = jogador;
+            return this;
+        }
+
+        public Builder pontosJogador(Integer pontosJogador){
+            this.pontosJogador = pontosJogador;
+            return this;
+        }
+
+        public Builder pontosMaquina(Integer pontosMaquina){
+            this.pontosMaquina = pontosMaquina;
+            return this;
+        }
+
+        public Builder venceu(Boolean venceu){
+            this.venceu = venceu;
+            return this;
+        }
+        
+    
+        // Valida os dados e cria o registro da partida
+        public RegistroPartida build(){
+            if (jogador == null || pontosJogador == null
+                    || pontosMaquina == null || venceu == null) {
+                throw new IllegalStateException(
+                            "Registro de partida incompleto.");
+                }
+            return new RegistroPartida(this);
+        }
     }
     
     // Retornar o ID da partida

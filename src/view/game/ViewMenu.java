@@ -2,7 +2,7 @@ package view.game;
 
 import dto.HistoricoDTO;
 import dto.PerfilDTO;
-import controller.MenuController;
+import controller.TrucoFacade;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 import java.util.ArrayList;
@@ -19,12 +19,12 @@ import view.util.Input;
  * @author gbrsnts 
  */
 public class ViewMenu {    
-    private MenuController controller;
+    private TrucoFacade facade;
     
     
-    // Inicializa a view associando-a ao controller recebido.
-    public ViewMenu(MenuController controller){
-        this.controller = controller;
+    // Inicializa a view associando ao facade do sistema.
+    public ViewMenu(TrucoFacade facade){
+        this.facade = facade;
     }
     
     // Exibe o menu principal e encaminha as opções aos métodos correspondentes.
@@ -87,7 +87,7 @@ public class ViewMenu {
     
     // Exibe o histórico de partidas anteriormente registradas.
     private void exibirHistorico(){
-        List<HistoricoDTO> historico = controller.listarHistorico();
+        List<HistoricoDTO> historico = facade.listarHistorico();
         
         if (historico.isEmpty()) {
             System.out.println("Nenhuma partida registrada.");
@@ -130,7 +130,7 @@ public class ViewMenu {
     
     // Exibe todos os perfis cadastrados no sistema.
     private boolean listarPerfis(){
-        List<PerfilDTO> perfis = controller.listarPerfis();
+        List<PerfilDTO> perfis = facade.listarPerfis();
          if (perfis == null || perfis.isEmpty()) {
             System.out.println("Nenhum perfil cadastrado.");
             return false;
@@ -149,7 +149,7 @@ public class ViewMenu {
         
         int id = Input.lerInt("Digite o ID para deletar: ");
         
-        Optional<PerfilDTO> perfil = controller.buscarJogadorId(id);
+        Optional<PerfilDTO> perfil = facade.buscarJogadorId(id);
         
         if(perfil.isEmpty()){
             System.out.println("ID invalido!");
@@ -167,7 +167,7 @@ public class ViewMenu {
             return;
         }
         
-        controller.deletarPerfil(id);
+        facade.deletarPerfil(id);
         System.out.println("Perfil deletado!");
     }
     
@@ -177,8 +177,8 @@ public class ViewMenu {
         
         int id = Input.lerInt("Digite o ID para selecionar: ");
         
-        if (controller.selecionarPerfil(id)) {
-            System.out.println("Perfil " + controller.buscarNome().orElse("")
+        if (facade.selecionarPerfil(id)) {
+            System.out.println("Perfil " + facade.buscarNome().orElse("")
                 + " selecionado!");
         } else {
             System.out.println("ID invalido!");
@@ -191,14 +191,14 @@ public class ViewMenu {
         
         int id = Input.lerInt("Digite o ID do perfil: ");
         
-        if(controller.buscarJogadorId(id).isEmpty()){
+        if(facade.buscarJogadorId(id).isEmpty()){
             System.out.println("ID invalido!");
             return;
         }
         
         String novoNome = Input.lerString("Digite o novo nome: ");
         
-        boolean ok = controller.alterarNomePerfil(id, novoNome);
+        boolean ok = facade.alterarNomePerfil(id, novoNome);
         
         if(ok){
             System.out.println("Nome alterado com sucesso!");
@@ -211,7 +211,7 @@ public class ViewMenu {
     private void criarPerfil(){
         String nome = Input.lerString("Digite o novo nome para seu perfil: ");
         try{
-            controller.criarPerfil(nome);
+            facade.criarPerfil(nome);
             System.out.println("Perfil " + nome + " criado.");
         } catch (Exception e){
             System.out.println("Erro inesperado ao criar perfil.");
@@ -220,7 +220,7 @@ public class ViewMenu {
     
     // Inicia um nova partida utilizando o perfil atual selecionado.
     private void iniciarPartida(){
-        if (controller.buscarNome().isEmpty()) {
+        if (facade.buscarNome().isEmpty()) {
             System.out.println("Selecione um perfil antes de jogar!");
             return;
         }
@@ -229,6 +229,6 @@ public class ViewMenu {
         System.out.println("Vamos comecar!");
        
         // Inicia a partida a partir de controller.
-        controller.iniciarPartida();
+        facade.iniciarPartida();
     }
 }

@@ -26,8 +26,16 @@ public class PartidaRepositorioArquivo extends RepositorioArquivo<RegistroPartid
     @Override
     public void adicionar(RegistroJogador perfil, Integer pontosJogador,
                           Integer pontosMaquina, Boolean venceu){
-        // Salva a alteração no arquivo.
-        salvar(new RegistroPartida(perfil, pontosJogador, pontosMaquina, venceu));
+        // Criar o registro com o builder
+        RegistroPartida registro = new RegistroPartida.Builder()
+                .jogador(perfil)
+                .pontosJogador(pontosJogador)
+                .pontosMaquina(pontosMaquina)
+                .venceu(venceu)
+                .build();
+        
+        // Salva o registro
+        salvar(registro);
     }
     
     // READ - Retorna todos os registros de partidas já armazenados.

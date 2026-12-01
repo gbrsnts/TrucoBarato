@@ -13,13 +13,15 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * Classe responsável pelo controle do menu do jogo.
- * A classe atua como intermediária entre a visualização (View)
- * e as classes de lógica e persistência de dados.
+ * PADRÃO FACADE (Estrutural)
+ * 
+ * A classe atua como entrada de todo sistema para a view.
+ * 
+ * A view só conhece esta classe e DTOs.
  * 
  * @author gbrsnts
  */
-public class MenuController {
+public class TrucoFacade {
     // RELACIONAMENTO: AGREGAÇÃO
     // O controller apenas utiliza os DAOs, sem controler seu ciclo de vida.
     private PartidaRepositorio partidaRepositorio;
@@ -27,7 +29,7 @@ public class MenuController {
     private JogoController jogoController;
     private Sessao sessao;
     
-   public MenuController() {
+   public TrucoFacade() {
        partidaRepositorio = new PartidaRepositorioArquivo();
        jogadorRepositorio = new JogadorRepositorioArquivo();
        jogoController = new JogoController(partidaRepositorio);
