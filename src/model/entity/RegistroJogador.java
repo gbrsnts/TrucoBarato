@@ -2,6 +2,12 @@ package model.entity;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 /**
  * Classe responsável por respresentar um perfil de jogador.
@@ -9,13 +15,22 @@ import java.time.LocalDateTime;
  * 
  * @author gbrsnts
  */
+
+@Entity
+@Table(name = "tb_jogador")
 public class RegistroJogador implements Identificavel<Integer>, Serializable {
     
     // Identificador da versão da classe para compatibilidade na serialização.
     private static final long serialVersionUID = 1L;
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    
+    @Column(name = "criado_em", nullable = false)
     private LocalDateTime createdAt;
+    
+    @Column(name = "criado_em", nullable = false)
     private String name;
     
     protected RegistroJogador(){

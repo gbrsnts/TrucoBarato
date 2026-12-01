@@ -2,6 +2,14 @@ package model.entity;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 /**
  * Classe responsável por representar o registro de uma partida.
@@ -9,15 +17,30 @@ import java.time.LocalDateTime;
  * 
  * @author gbrsnts
  */
+@Entity
+@Table(name = "tb_partida")
 public class RegistroPartida implements Identificavel<Integer>, Serializable {
     
     private static final long serialVersionUID = 1L;
     
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "jogador_id", nullable = false)
     private RegistroJogador jogador;
+    
+    @Column(name = "pontos_jogador", nullable = false)
     private Integer pontosJogador;
+    
+    @Column(name = "pontos_maquina", nullable = false)
     private Integer pontosMaquina;
+    
+    @Column(name = "venceu", nullable = false)
     private Boolean venceu;    
+    
+    @Column(name = "jogada_em", nullable = false)
     private LocalDateTime playedAt;
     
     protected RegistroPartida(){

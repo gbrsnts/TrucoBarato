@@ -5,7 +5,7 @@ package view.game;
  * 
  * Representa uma ação do menu do jogo.
  * 
- * Command é quem chama o menu.
+ * O menu chama o command.
  * 
  * É a interface com um único método.
  *

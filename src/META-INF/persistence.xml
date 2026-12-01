@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.2"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+
+    <!-- Unidade de persistência usada pelo jogo -->
+    <persistence-unit name="trucoPU" transaction-type="RESOURCE_LOCAL">
+
+        <!-- Implementação do JPA -->
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+        <!-- Entidades mapeadas -->
+        <class>model.entity.RegistroJogador</class>
+        <class>model.entity.RegistroPartida</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Conexão com o H2: banco em arquivo dentro da pasta registros -->
+            <!-- MODE=LEGACY: compatibilidade do H2 2.x com o SQL gerado pelo EclipseLink -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:./registros/truco;MODE=LEGACY"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Cria as tabelas na primeira execução (se ainda não existirem) -->
+            <property name="eclipselink.ddl-generation" value="create-tables"/>
+
+            <!-- Mostra apenas erros graves no console -->
+            <property name="eclipselink.logging.level" value="SEVERE"/>
+        </properties>
+    </persistence-unit>
+</persistence>
