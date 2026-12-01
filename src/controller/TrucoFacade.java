@@ -1,9 +1,10 @@
 package controller;
 
+import model.DAO.JpaUtil;
 import model.DAO.JogadorRepositorio;
-import model.DAO.JogadorRepositorioArquivo;
 import model.DAO.PartidaRepositorio;
-import model.DAO.PartidaRepositorioArquivo;
+import model.DAO.JogadorRepositorioJpa;
+import model.DAO.PartidaRepositorioJpa;
 import model.entity.RegistroJogador;
 import model.entity.RegistroPartida;
 import java.util.Optional;
@@ -30,8 +31,8 @@ public class TrucoFacade {
     private Sessao sessao;
     
    public TrucoFacade() {
-       partidaRepositorio = new PartidaRepositorioArquivo();
-       jogadorRepositorio = new JogadorRepositorioArquivo();
+       partidaRepositorio = new PartidaRepositorioJpa();
+       jogadorRepositorio = new JogadorRepositorioJpa();
        jogoController = new JogoController(partidaRepositorio);
        sessao = Sessao.getInstancia();
    }
@@ -131,5 +132,9 @@ public class TrucoFacade {
                 partida.getPontosMaquina(),
                 partida.getVenceu(),
                 partida.getPlayedAt());
+    }
+    
+    public void encerrar(){
+        JpaUtil.getInstancia().fechar();
     }
 }

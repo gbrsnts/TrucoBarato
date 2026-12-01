@@ -84,6 +84,7 @@ public class ViewMenu {
     // Encerra o menu.
     private void sair(){
         System.out.println("Encerrando jogo...");
+        facade.encerrar();
         executando = false;
     }
     
