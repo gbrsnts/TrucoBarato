@@ -8,68 +8,83 @@ import java.util.Optional;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Function;
 import view.util.Input;
+
 
 /**
  * Classe do jogo responsável pela interação com o usuário.
  * Função de exibir o menu principal, interagir com o usuário
- * e e encaminhar as solicitações ao MenuController.
+ * e e encaminhar as solicitações ao TrucoFacade.
  * 
  * @author gbrsnts 
  */
 public class ViewMenu {    
     private TrucoFacade facade;
     
+    // Valida se o menu continua em execução.
+    private boolean executando;
+    
+    private final Map<Integer, OpcaoMenu> opcoes = new LinkedHashMap<>();
+    
+    // CLASSE ANINHADA ESTÁTICA
+    private static class OpcaoMenu{
+        private final String descricao;
+        private final Command command;
+        
+        OpcaoMenu(String descricao, Command command){
+            this.descricao = descricao;
+            this.command  = command;
+        }
+    }
     
     // Inicializa a view associando ao facade do sistema.
     public ViewMenu(TrucoFacade facade){
         this.facade = facade;
+        registrarOpcoes();
     }
     
-    // Exibe o menu principal e encaminha as opções aos métodos correspondentes.
-    public void iniciar(){
-        while(true){
+    // PADRÃO COMMAND
+    private void registrarOpcoes(){
+        opcoes.put(1, new OpcaoMenu("Criar perfil", this::criarPerfil));
+        opcoes.put(2, new OpcaoMenu("Selecionar perfil", this::selecionarPerfil));
+        opcoes.put(3, new OpcaoMenu("Jogar", this::iniciarPartida));
+        opcoes.put(4, new OpcaoMenu("Historico", this::exibirHistorico));
+        opcoes.put(5, new OpcaoMenu("Alterar nome do perfil", this::alterarNomePerfil));
+        opcoes.put(6, new OpcaoMenu("Deletar perfil", this::deletarPerfil));
+        opcoes.put(7, new OpcaoMenu("Regras", this::mostrarRegras));
+        opcoes.put(8, new OpcaoMenu("Sair", this::sair));
+    }
+    
+    // Exibe o menu principal e executa o comando da opção escolhida.
+        public void iniciar(){
+        executando = true;
+        
+        while(executando){
             System.out.println("=== Bem-vindo(a) ao TrucoBarato! ===");
-            System.out.println("[1] Criar perfil");
-            System.out.println("[2] Selecionar perfil");
-            System.out.println("[3] Jogar");
-            System.out.println("[4] Historico");
-            System.out.println("[5] Alterar nome do perfil");
-            System.out.println("[6] Deletar perfil");
-            System.out.println("[7] Regras");
-            System.out.println("[8] Sair");
             
-            int opcao = Input.lerInt("Escolha uma opcao: ");
-            switch(opcao){
-                case 1:
-                    criarPerfil();
-                    break;
-                case 2:
-                    selecionarPerfil();
-                    break;
-                case 3:
-                    iniciarPartida();
-                    break;
-                case 4:
-                    exibirHistorico();
-                    break;
-                case 5:
-                    alterarNomePerfil();
-                    break;
-                case 6:
-                    deletarPerfil();
-                    break;
-                case 7:
-                    mostrarRegras();
-                    break;
-                case 8:
-                    System.out.println("Encerrando jogo...");
-                    return;
-                default:
-                    System.out.println("Opcao invalida!");
+            // Monta o menu a partir das opções cadastradas.
+            opcoes.forEach((numero, opcao) ->
+                    System.out.println("[" + numero + "] " + opcao.descricao));
+            
+            int numero = Input.lerInt("Escolha uma opcao: ");
+            OpcaoMenu escolhida = opcoes.get(numero);
+            
+            if (escolhida == null) {
+                System.out.println("Opcao invalida!");
+            } else {
+                // O menu não sabe o que a opção faz: só manda executar.
+                escolhida.command.executar();
             }
-        }    
+        }
+    }
+    
+    // Encerra o menu.
+    private void sair(){
+        System.out.println("Encerrando jogo...");
+        executando = false;
     }
     
     // Exibe as regras do jogo.
@@ -228,7 +243,7 @@ public class ViewMenu {
         Input.linha();
         System.out.println("Vamos comecar!");
        
-        // Inicia a partida a partir de controller.
+        // Inicia a partida a partir do facade.
         facade.iniciarPartida();
     }
 }
